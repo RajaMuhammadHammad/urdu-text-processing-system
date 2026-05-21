@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Urdu NLP Lab — Text Processing System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500&family=Noto+Nastaliq+Urdu:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <div class="grain-overlay"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-mark">اُ</div>
+        <div class="brand-text">
+          <h1>Urdu NLP Lab</h1>
+          <p class="tagline">An end-to-end text processing system for the Urdu language</p>
+        </div>
+      </div>
+      <div class="meta-strip">
+        <span class="meta-chip">CEP&nbsp;·&nbsp;NLP</span>
+        <span class="meta-chip">Flask&nbsp;·&nbsp;Python</span>
+        <span class="meta-chip live"><span class="dot"></span>Live</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-bar">
+    <button class="tab active" data-tab="sentiment">01&nbsp;&nbsp;Sentiment</button>
+    <button class="tab" data-tab="classify">02&nbsp;&nbsp;Classify</button>
+    <button class="tab" data-tab="summarize">03&nbsp;&nbsp;Summarize</button>
+    <button class="tab" data-tab="translit">04&nbsp;&nbsp;Transliterate</button>
+    <button class="tab" data-tab="stats">05&nbsp;&nbsp;Statistics</button>
+    <button class="tab" data-tab="evaluate">06&nbsp;&nbsp;Evaluation</button>
+  </nav>
+
+  <main class="main-content">
+
+    <!-- ============ SENTIMENT ============ -->
+    <section class="panel active" id="panel-sentiment">
+      <div class="panel-header">
+        <span class="panel-num">01</span>
+        <div>
+          <h2>Sentiment Analysis</h2>
+          <p>Lexicon-based polarity scoring with negation & intensifier handling.</p>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="input-col">
+          <label class="field-label">Urdu text input</label>
+          <textarea id="sentiment-input" class="urdu-input" placeholder="یہاں اردو متن لکھیں...">یہ فلم بہت اچھی تھی اور اداکاری زبردست تھی</textarea>
+          <div class="actions">
+            <button class="btn-primary" onclick="runSentiment()">Analyze sentiment</button>
+            <button class="btn-ghost" onclick="loadSample('sentiment')">Load sample</button>
+          </div>
+        </div>
+        <div class="output-col">
+          <div id="sentiment-output" class="output-card empty">Output will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CLASSIFY ============ -->
+    <section class="panel" id="panel-classify">
+      <div class="panel-header">
+        <span class="panel-num">02</span>
+        <div>
+          <h2>Text Classification</h2>
+          <p>Multinomial Naive Bayes classifier across 5 news categories.</p>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="input-col">
+          <label class="field-label">Urdu text input</label>
+          <textarea id="classify-input" class="urdu-input" placeholder="یہاں اردو متن لکھیں...">بابر اعظم نے میچ میں شاندار سنچری بنائی اور ٹیم کو فتح دلائی</textarea>
+          <div class="actions">
+            <button class="btn-primary" onclick="runClassify()">Classify</button>
+            <button class="btn-ghost" onclick="loadSample('classify')">Load sample</button>
+          </div>
+        </div>
+        <div class="output-col">
+          <div id="classify-output" class="output-card empty">Output will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SUMMARIZE ============ -->
+    <section class="panel" id="panel-summarize">
+      <div class="panel-header">
+        <span class="panel-num">03</span>
+        <div>
+          <h2>Extractive Summarization</h2>
+          <p>TF-IDF sentence scoring; top-ranked sentences in original order.</p>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="input-col">
+          <label class="field-label">Urdu document</label>
+          <textarea id="summarize-input" class="urdu-input tall" placeholder="یہاں اردو متن لکھیں...">پاکستان ایک ایسا ملک ہے جو قدرتی حسن سے مالا مال ہے۔ شمالی علاقہ جات کے بلند پہاڑ، خوبصورت وادیاں اور شفاف جھیلیں دنیا بھر کے سیاحوں کو اپنی طرف کھینچتی ہیں۔ ہنزہ، سوات اور کاغان مشہور سیاحتی مقامات ہیں۔ یہاں کے لوگ مہمان نوازی میں دوسروں سے کہیں آگے ہیں۔ پہاڑی لوگ سادہ اور محنتی ہوتے ہیں۔ پاکستان کی ثقافت بہت رنگین ہے۔ ہر علاقے کا اپنا الگ لباس، کھانا اور موسیقی ہے۔ پنجاب کا ساگ، سندھ کی بریانی، اور پشاوری چپلی کباب مشہور ہیں۔ پاکستان میں چار موسم ہوتے ہیں جو اسے دنیا کے بہترین ممالک میں شمار کرتے ہیں۔</textarea>
+          <label class="field-label" style="margin-top:1rem;">Compression ratio: <span id="ratio-value">0.40</span></label>
+          <input type="range" id="ratio-slider" min="0.1" max="0.9" step="0.1" value="0.4" oninput="document.getElementById('ratio-value').textContent = parseFloat(this.value).toFixed(2)" />
+          <div class="actions">
+            <button class="btn-primary" onclick="runSummarize()">Summarize</button>
+            <button class="btn-ghost" onclick="loadSample('summarize')">Load sample</button>
+          </div>
+        </div>
+        <div class="output-col">
+          <div id="summarize-output" class="output-card empty">Output will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TRANSLITERATE ============ -->
+    <section class="panel" id="panel-translit">
+      <div class="panel-header">
+        <span class="panel-num">04</span>
+        <div>
+          <h2>Urdu ⇄ Roman Transliteration</h2>
+          <p>Rule-based character mapping in both directions.</p>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="input-col">
+          <label class="field-label">Direction</label>
+          <select id="translit-direction" class="select-input">
+            <option value="urdu_to_roman">Urdu → Roman</option>
+            <option value="roman_to_urdu">Roman → Urdu</option>
+          </select>
+          <label class="field-label" style="margin-top:1rem;">Input</label>
+          <textarea id="translit-input" class="urdu-input" placeholder="Enter text...">میرا نام احمد ہے اور میں پاکستان سے ہوں</textarea>
+          <div class="actions">
+            <button class="btn-primary" onclick="runTransliterate()">Transliterate</button>
+            <button class="btn-ghost" onclick="loadSample('translit')">Load sample</button>
+          </div>
+        </div>
+        <div class="output-col">
+          <div id="translit-output" class="output-card empty">Output will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ STATISTICS ============ -->
+    <section class="panel" id="panel-stats">
+      <div class="panel-header">
+        <span class="panel-num">05</span>
+        <div>
+          <h2>Text Statistics</h2>
+          <p>Token counts, frequency distribution, reading time.</p>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="input-col">
+          <label class="field-label">Urdu text</label>
+          <textarea id="stats-input" class="urdu-input" placeholder="یہاں اردو متن لکھیں...">پاکستان ایک خوبصورت ملک ہے۔ یہاں کے لوگ بہت مہمان نواز ہوتے ہیں۔ پاکستان کی ثقافت بہت پرانی اور رنگین ہے۔</textarea>
+          <div class="actions">
+            <button class="btn-primary" onclick="runStats()">Compute statistics</button>
+            <button class="btn-ghost" onclick="loadSample('stats')">Load sample</button>
+          </div>
+        </div>
+        <div class="output-col">
+          <div id="stats-output" class="output-card empty">Output will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EVALUATION ============ -->
+    <section class="panel" id="panel-evaluate">
+      <div class="panel-header">
+        <span class="panel-num">06</span>
+        <div>
+          <h2>Classifier Evaluation</h2>
+          <p>Held-out test set: accuracy, precision, recall, F1 per class.</p>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="input-col">
+          <p class="help-text">Click below to evaluate the trained classifier on the held-out test split.</p>
+          <div class="actions">
+            <button class="btn-primary" onclick="runEvaluate()">Run evaluation</button>
+          </div>
+        </div>
+        <div class="output-col">
+          <div id="evaluate-output" class="output-card empty">Output will appear here.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>Built with Flask + vanilla JS &middot; Urdu NLP system &middot; CEP submission</p>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
